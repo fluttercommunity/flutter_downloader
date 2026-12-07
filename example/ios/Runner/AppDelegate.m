@@ -1,6 +1,6 @@
 #include "AppDelegate.h"
 #include "GeneratedPluginRegistrant.h"
-#include "FlutterDownloaderPlugin.h"
+#import <flutter_downloader/FlutterDownloaderPlugin.h>
 
 @implementation AppDelegate
 

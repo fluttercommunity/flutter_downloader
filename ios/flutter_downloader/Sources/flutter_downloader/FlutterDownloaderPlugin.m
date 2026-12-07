@@ -83,11 +83,14 @@ static NSMutableDictionary<NSString*, NSMutableDictionary*> *_runningTaskById = 
 
         _eventQueue = [[NSMutableArray alloc] init];
 
-        NSBundle *frameworkBundle = [NSBundle bundleForClass:FlutterDownloaderPlugin.class];
-
         // initialize Database
+#if SWIFT_PACKAGE
+        NSBundle *resourceBundle = SWIFTPM_MODULE_BUNDLE;
+#else
+        NSBundle *frameworkBundle = [NSBundle bundleForClass:FlutterDownloaderPlugin.class];
         NSURL *bundleUrl = [[frameworkBundle resourceURL] URLByAppendingPathComponent:@"FlutterDownloaderDatabase.bundle"];
         NSBundle *resourceBundle = [NSBundle bundleWithURL:bundleUrl];
+#endif
         NSString *dbPath = [resourceBundle pathForResource:@"download_tasks" ofType:@"sql"];
         if (debug) {
             NSLog(@"database path: %@", dbPath);
