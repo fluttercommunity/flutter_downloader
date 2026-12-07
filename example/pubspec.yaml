@@ -5,16 +5,16 @@ publish_to: none
 
 environment:
   sdk: ">=3.6.0 <4.0.0"
-  flutter: ">=3.27.0"
+  flutter: ">=3.44.0"
 
 dependencies:
-  device_info_plus: ^11.2.1
+  device_info_plus: ^13.3.0
   flutter:
     sdk: flutter
   flutter_downloader:
     path: ../
   path_provider: ^2.1.5
-  permission_handler: ^11.3.1
+  permission_handler: ^13.0.2
 
 dev_dependencies:
   flutter_test:
